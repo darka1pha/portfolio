@@ -1,6 +1,3 @@
-'use client';
-
-import React from 'react';
 import { EXPERIENCES, EDUCATION } from '@/lib/constants/experience';
 import { FadeIn, SectionHeading, CardSpotlight } from '@/components/animations';
 import { Briefcase, Calendar, MapPin, CheckCircle, GraduationCap } from 'lucide-react';

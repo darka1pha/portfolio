@@ -1,6 +1,5 @@
 'use client';
 
-import { z } from 'zod';
 import {
   Form as FormProvider,
   FormField,
@@ -18,33 +17,19 @@ import SubmitButton from '../shared/submitButton';
 import { Toaster } from '../ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 import { FadeIn } from '@/components/animations';
-
-const formSchema = z.object({
-  name: z
-    .string({ required_error: 'Name is required' })
-    .min(2, { message: 'Name must be at least 2 characters' })
-    .max(50, { message: 'Name cannot exceed 50 characters' }),
-  email: z
-    .string({ required_error: 'Email is required' })
-    .email({ message: 'Please enter a valid email address' }),
-  subject: z
-    .string({ required_error: 'Subject is required' })
-    .min(2, { message: 'Subject must be at least 2 characters' })
-    .max(100, { message: 'Subject cannot exceed 100 characters' }),
-  message: z
-    .string({ required_error: 'Message is required' })
-    .min(10, { message: 'Message must be at least 10 characters' }),
-});
+import { contactFormSchema, type ContactFormData } from '@/lib/utils/validation';
+import { PERSONAL_INFO } from '@/lib/constants/navigation';
 
 export default function ContactForm() {
   const toast = useToast();
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: '',
       email: '',
       subject: '',
       message: '',
+      website: '',
     },
     mode: 'onTouched',
   });
@@ -55,23 +40,26 @@ export default function ContactForm() {
     if (isComplete) {
       try {
         const res = await sendEmail(formData);
-        if (res?.data?.id) {
+        if (res.ok) {
           toast.toast({
             title: 'Message Dispatched',
-            description: 'Thank you for reaching out! I will reply within 24 hours.',
+            description:
+              'Thank you for reaching out! I will reply within 24 hours.',
           });
           form.reset();
         } else {
           toast.toast({
-            title: 'Notice',
-            description: 'Thank you! If email server does not respond, feel free to write to abolfazl.omrani1999@gmail.com directly.',
-            variant: 'default',
+            title: 'Could Not Send Message',
+            description:
+              res.error ||
+              `Please try again or write directly to ${PERSONAL_INFO.email}.`,
+            variant: 'destructive',
           });
         }
-      } catch (err) {
+      } catch {
         toast.toast({
           title: 'Direct Email Available',
-          description: 'Could not send via automated gateway. Please email abolfazl.omrani1999@gmail.com',
+          description: `Could not send via automated gateway. Please email ${PERSONAL_INFO.email}`,
           variant: 'destructive',
         });
       }
@@ -90,6 +78,16 @@ export default function ContactForm() {
 
         <FormProvider {...form}>
           <form className='space-y-6' action={formActions}>
+            {/* Honeypot field to deter bots */}
+            <input
+              type='text'
+              name='website'
+              tabIndex={-1}
+              autoComplete='off'
+              aria-hidden='true'
+              className='hidden'
+            />
+
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
               <FormField
                 control={form.control}

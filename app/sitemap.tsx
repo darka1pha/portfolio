@@ -1,27 +1,37 @@
 import type { MetadataRoute } from 'next';
+import { PROJECTS } from '@/lib/constants/projects';
+import { SITE_URL } from '@/lib/constants/navigation';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
+    url: `${SITE_URL}/works/${project.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
   return [
     {
-      url: 'https://darkalpha.ir',
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
-      url: 'https://darkalpha.ir/about',
+      url: `${SITE_URL}/about`,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: 'https://darkalpha.ir/works',
+      url: `${SITE_URL}/works`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.9,
     },
+    ...projectRoutes,
     {
-      url: 'https://darkalpha.ir/contact',
+      url: `${SITE_URL}/contact`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.5,

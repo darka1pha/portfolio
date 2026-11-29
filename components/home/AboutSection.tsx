@@ -1,19 +1,18 @@
-'use client';
-
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Terminal, Cpu, ShieldCheck, Code2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react';
 import { FadeIn, SectionHeading } from '@/components/animations';
+import { PERSONAL_INFO } from '@/lib/constants/navigation';
 
 export default function AboutSection() {
   const highlights = [
     { label: 'Enterprise Logistics & Port Systems', desc: 'End-to-end import/export workflow & cargo tracking' },
     { label: 'Freight & Fleet Management', desc: 'Automated pricing platforms (Baarika & Nobaar)' },
-    { label: 'Fintech & VOD Education', desc: 'Trading education with custom VOD streaming systems' },
+    { label: 'Fintech & Crowdfunding', desc: 'Corporate financing & investor matching (Zinvo)' },
     { label: '3D WebGL & Interactive Experiences', desc: 'React Three Fiber & interactive modeled assets' },
   ];
 
   const stats = [
-    { value: '4+', label: 'Years Experience' },
+    { value: PERSONAL_INFO.experienceYears, label: 'Years Experience' },
     { value: '75%', label: 'Efficiency Boost' },
     { value: '99.9%', label: 'Deployment Uptime' },
     { value: '100%', label: 'Type Safety' },
@@ -33,13 +32,13 @@ export default function AboutSection() {
         <div className='lg:col-span-7 space-y-6'>
           <FadeIn delay={0.1}>
             <p className='text-zinc-200 text-base sm:text-lg leading-relaxed'>
-              Hello, I&apos;m <span className='text-white font-bold'>Abolfazl Omrani</span>. I am a front-end developer with <span className='text-teal-400 font-semibold'>4+ years of professional experience</span> building scalable web applications with React, Next.js, TypeScript, and modern web technologies.
+              Hello, I&apos;m <span className='text-white font-bold'>Abolfazl Omrani</span>. I am a front-end developer with <span className='text-teal-400 font-semibold'>{PERSONAL_INFO.experienceYears} years of professional experience</span> building scalable web applications with React, Next.js, TypeScript, and modern web technologies.
             </p>
           </FadeIn>
 
           <FadeIn delay={0.15}>
             <p className='text-zinc-400 text-sm sm:text-base leading-relaxed'>
-              My track record includes developing mission-critical systems such as port cargo workflows for <span className='text-zinc-200 font-medium'>Kaveh Port & Marine Services</span>, high-traffic freight platforms like <span className='text-zinc-200 font-medium'>Baarika.com</span> and <span className='text-zinc-200 font-medium'>Nobaar.com</span>, fintech education VOD platforms, and interactive 3D WebGL experiences with React Three Fiber.
+              My track record includes developing mission-critical systems such as port cargo workflows for <span className='text-zinc-200 font-medium'>Kaveh Port &amp; Marine Services</span>, high-traffic freight platforms like <span className='text-zinc-200 font-medium'>Baarika.com</span> and <span className='text-zinc-200 font-medium'>Nobaar.com</span>, fintech &amp; crowdfunding platform <span className='text-zinc-200 font-medium'>Zinvo.ir</span>, and interactive 3D WebGL experiences with React Three Fiber.
             </p>
           </FadeIn>
 

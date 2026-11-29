@@ -53,7 +53,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Refactored Nobaar.com, increasing user engagement by 30% with interactive maps and dynamic pricing based on move details.',
       'Built a financial trading education platform with a custom VOD system, creating a smoother learning experience for users.',
       'Developed Porsan.ir, a Q&A platform optimized for SEO, utilizing lazy loading and code splitting to improve page performance scores by 20 points.',
-      'Built an investment and funding platform with role-based access control, streamlining application workflows and reducing funding review times by 20%.',
+      'Built Zinvo.ir, an investment and corporate funding platform with role-based access control, streamlining application workflows and reducing funding review times by 20%.',
     ],
   },
   {

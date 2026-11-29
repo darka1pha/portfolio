@@ -4,6 +4,7 @@ import { Space_Grotesk } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { ScrollProgress } from '@/components/animations';
+import { PERSONAL_INFO, SITE_URL, SOCIAL_LINKS } from '@/lib/constants/navigation';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -18,17 +19,20 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Abolfazl Omrani | Frontend Architect & Creative Developer',
+  title: {
+    default: 'Abolfazl Omrani | Frontend Architect & Creative Developer',
+    template: '%s | Abolfazl Omrani',
+  },
   description:
     'Creative Frontend Engineer specializing in Next.js, React, TypeScript, Three.js, and high-performance adaptive web applications.',
-  metadataBase: new URL('https://darkalpha.ir'),
+  metadataBase: new URL(SITE_URL),
   verification: { google: 'lDm-cObga-_xjhinBJE7AfadBEmH9XzNDn44it9SdSc' },
   keywords: [
     'Abolfazl Omrani',
     'DarkAlpha',
     'Creative Developer',
     'Frontend Architect',
-    'Next.js 15',
+    'Next.js',
     'React 19',
     'Three.js',
     'Tailwind CSS',
@@ -37,24 +41,52 @@ export const metadata: Metadata = {
     'Software Engineer',
     'Iran Web Developer',
   ],
-  authors: [{ name: 'Abolfazl Omrani', url: 'https://darkalpha.ir' }],
+  authors: [{ name: 'Abolfazl Omrani', url: SITE_URL }],
   creator: 'Abolfazl Omrani',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://darkalpha.ir',
+    url: SITE_URL,
     title: 'Abolfazl Omrani | Frontend Architect & Creative Developer',
     description:
-      'High-performance Next.js 15 portfolio showcasing interactive 3D web graphics, modern architectures, and design engineering.',
+      'High-performance Next.js portfolio showcasing enterprise logistics, fintech platforms, interactive 3D web graphics, and modern architectures.',
     siteName: 'Abolfazl Omrani Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Abolfazl Omrani | Frontend Architect',
     description:
-      'High-performance Next.js 15 portfolio showcasing interactive 3D web graphics, modern architectures, and design engineering.',
+      'High-performance Next.js portfolio showcasing enterprise logistics, fintech platforms, interactive 3D web graphics, and modern architectures.',
     creator: '@ab01f421',
   },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: PERSONAL_INFO.name,
+      alternateName: PERSONAL_INFO.nickname,
+      url: SITE_URL,
+      email: `mailto:${PERSONAL_INFO.email}`,
+      jobTitle: PERSONAL_INFO.role,
+      sameAs: SOCIAL_LINKS.map((link) => link.url),
+      knowsAbout: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Tailwind CSS',
+        'Three.js',
+        'Frontend Architecture',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Abolfazl Omrani Portfolio',
+      url: SITE_URL,
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -67,6 +99,11 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.className} bg-[#090a0f] text-foreground min-h-screen flex flex-col relative selection:bg-teal-500/20 selection:text-teal-200 antialiased`}
       >
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+
         {/* Scroll Progress Bar */}
         <ScrollProgress />
 

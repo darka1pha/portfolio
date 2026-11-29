@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 
 interface CardSpotlightProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -12,39 +12,47 @@ export default function CardSpotlight({
   children,
   spotlightColor = 'rgba(45, 212, 191, 0.08)',
   className = '',
+  style,
   ...props
 }: CardSpotlightProps) {
   const divRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!divRef.current) return;
-    const rect = divRef.current.getBoundingClientRect();
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    const el = divRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spotlight-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--spotlight-y', `${e.clientY - rect.top}px`);
   };
 
-  const handleFocus = () => setOpacity(1);
-  const handleBlur = () => setOpacity(0);
-  const handleMouseEnter = () => setOpacity(1);
-  const handleMouseLeave = () => setOpacity(0);
+  const setSpotlightOpacity = (value: string) => {
+    divRef.current?.style.setProperty('--spotlight-opacity', value);
+  };
 
   return (
     <div
       ref={divRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onFocus={handleFocus}
-      onBlur={handleBlur}
+      onMouseEnter={() => setSpotlightOpacity('1')}
+      onMouseLeave={() => setSpotlightOpacity('0')}
+      onFocus={() => setSpotlightOpacity('1')}
+      onBlur={() => setSpotlightOpacity('0')}
       className={`relative overflow-hidden rounded-2xl glass-panel transition-all duration-300 ${className}`}
+      style={
+        {
+          '--spotlight-x': '0px',
+          '--spotlight-y': '0px',
+          '--spotlight-opacity': '0',
+          ...style,
+        } as React.CSSProperties
+      }
       {...props}
     >
       <div
         className='pointer-events-none absolute -inset-px transition-opacity duration-300'
         style={{
-          opacity,
-          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 40%)`,
+          opacity: 'var(--spotlight-opacity, 0)',
+          background: `radial-gradient(600px circle at var(--spotlight-x, 0px) var(--spotlight-y, 0px), ${spotlightColor}, transparent 40%)`,
         }}
         aria-hidden='true'
       />

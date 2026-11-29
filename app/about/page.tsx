@@ -1,17 +1,13 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
-  Code2,
   Cpu,
   Layers,
   Sparkles,
-  Terminal,
   CheckCircle2,
-  Briefcase,
   GraduationCap,
   Calendar,
   MapPin,
@@ -20,12 +16,24 @@ import {
   Twitter,
   Send,
   Instagram,
+  FileText,
 } from 'lucide-react';
 import PROFILE_IMAGE from '@/public/images/profile.webp';
-import { SOCIAL_LINKS, PERSONAL_INFO } from '@/lib/constants/navigation';
+import { SOCIAL_LINKS, PERSONAL_INFO, SITE_URL } from '@/lib/constants/navigation';
 import { EXPERIENCES, EDUCATION } from '@/lib/constants/experience';
-import { SKILL_CATEGORIES } from '@/lib/constants/skills';
 import { FadeIn, SectionHeading, CardSpotlight } from '@/components/animations';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Learn about Abolfazl Omrani — Frontend Architect & React/Next.js Developer with 5+ years of experience delivering enterprise logistics, fintech, and 3D web platforms.',
+  openGraph: {
+    title: 'About | Abolfazl Omrani',
+    description:
+      'Career timeline, engineering principles, and production track record of Abolfazl Omrani.',
+    url: `${SITE_URL}/about`,
+  },
+};
 
 const socialIcons: Record<string, React.ElementType> = {
   GitHub: Github,
@@ -37,7 +45,7 @@ const socialIcons: Record<string, React.ElementType> = {
 
 export default function AboutPage() {
   const stats = [
-    { value: '4+', label: 'Years Experience' },
+    { value: PERSONAL_INFO.experienceYears, label: 'Years Experience' },
     { value: '75%', label: 'Efficiency Improvement' },
     { value: '99.9%', label: 'Deployment Uptime' },
     { value: '100%', label: 'Type-Safe Codebases' },
@@ -69,18 +77,16 @@ export default function AboutPage() {
           eyebrow='About Abolfazl'
           title='React Developer & Front-end'
           highlightText='Architect'
-          description='4+ years of experience building scalable web applications with React, Next.js, TypeScript, and modern web technologies.'
+          description={`${PERSONAL_INFO.experienceYears} years of experience building scalable web applications with React, Next.js, TypeScript, and modern web technologies.`}
         />
 
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center'>
-          {/* Portrait Column - Full color, prominent, immediately visible */}
+          {/* Portrait Column */}
           <div className='lg:col-span-5 flex justify-center order-first lg:order-first'>
             <FadeIn delay={0.05} direction='right' animateDirectly>
               <div className='relative w-full max-w-[320px] sm:max-w-[380px] rounded-3xl overflow-hidden glass-panel border border-white/20 p-3 sm:p-4 shadow-2xl bg-zinc-950/80 group'>
-                {/* Glowing halo */}
                 <div className='absolute -inset-1 rounded-3xl bg-teal-500/20 blur-xl opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none' />
 
-                {/* Picture Frame with direct aspect-ratio */}
                 <div className='relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 shadow-inner'>
                   <Image
                     src={PROFILE_IMAGE}
@@ -92,7 +98,6 @@ export default function AboutPage() {
                   />
                 </div>
 
-                {/* Info Bar at Bottom of Card */}
                 <div className='mt-3.5 p-3.5 rounded-xl glass-panel-subtle border border-white/10'>
                   <div className='flex items-center justify-between'>
                     <div>
@@ -111,14 +116,14 @@ export default function AboutPage() {
 
                   <div className='flex items-center gap-1.5 mt-2 pt-2 border-t border-white/5 text-[11px] text-zinc-400'>
                     <MapPin size={12} className='text-zinc-500' />
-                    <span>Kerman / Tehran / Bandar Abbas, Iran</span>
+                    <span>{PERSONAL_INFO.location}</span>
                   </div>
                 </div>
               </div>
             </FadeIn>
           </div>
 
-          {/* Narrative Story from Resume */}
+          {/* Narrative Story */}
           <div className='lg:col-span-7 space-y-5'>
             <FadeIn delay={0.1} animateDirectly>
               <h3 className='text-2xl sm:text-3xl font-bold text-white leading-snug'>
@@ -128,13 +133,25 @@ export default function AboutPage() {
 
             <FadeIn delay={0.15} animateDirectly>
               <p className='text-zinc-200 text-sm sm:text-base leading-relaxed'>
-                I am a front-end developer with <span className='text-teal-400 font-semibold'>4+ years of professional experience</span> engineering scalable web applications. With a strong focus on performance, SEO, and user experience, I build solutions that solve complex operational challenges.
+                I am a front-end developer with{' '}
+                <span className='text-teal-400 font-semibold'>
+                  {PERSONAL_INFO.experienceYears} years of professional experience
+                </span>{' '}
+                engineering scalable web applications. With a strong focus on performance, SEO, and user experience, I build solutions that solve complex operational challenges.
               </p>
             </FadeIn>
 
             <FadeIn delay={0.2} animateDirectly>
               <p className='text-zinc-400 text-sm sm:text-base leading-relaxed'>
-                Currently developing marine cargo import/export workflows and gate control systems at <span className='text-white font-medium'>Kaveh Port & Marine Services</span>. Previously led development of automated freight platforms (<span className='text-white font-medium'>Baarika.com</span> & <span className='text-white font-medium'>Nobaar.com</span>), financial trading education platforms, and custom 3D web applications with React Three Fiber.
+                Currently developing marine cargo import/export workflows and gate control systems at{' '}
+                <span className='text-white font-medium'>
+                  Kaveh Port &amp; Marine Services
+                </span>
+                . Previously led development of automated freight platforms (
+                <span className='text-white font-medium'>Baarika.com</span> &amp;{' '}
+                <span className='text-white font-medium'>Nobaar.com</span>), corporate financing platform{' '}
+                <span className='text-white font-medium'>Zinvo.ir</span>, Q&amp;A portal{' '}
+                <span className='text-white font-medium'>Porsan.ir</span>, and custom 3D web applications with React Three Fiber.
               </p>
             </FadeIn>
 
@@ -153,11 +170,34 @@ export default function AboutPage() {
                 ))}
               </div>
             </FadeIn>
+
+            {/* Quick Resume / Contact CTAs */}
+            <FadeIn delay={0.3} animateDirectly>
+              <div className='flex flex-wrap items-center gap-3 pt-1'>
+                <Link
+                  href='/contact'
+                  className='inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-500 text-black font-bold text-sm hover:bg-teal-400 transition-all active:scale-95'
+                >
+                  <span>Let&apos;s Work Together</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <a
+                  href={PERSONAL_INFO.resumeUrl}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center gap-2 px-6 py-3 rounded-full glass-panel text-zinc-200 font-semibold text-sm hover:text-white hover:border-teal-500/40 transition-all active:scale-95'
+                >
+                  <FileText size={16} className='text-teal-400' />
+                  <span>View Resume / LinkedIn</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* Experience Journey (All roles from Resume) */}
+      {/* Experience Journey */}
       <section>
         <SectionHeading
           eyebrow='Work History'
@@ -194,7 +234,6 @@ export default function AboutPage() {
                   {exp.description}
                 </p>
 
-                {/* Achievements from Resume */}
                 <div className='space-y-2.5 mb-6'>
                   {exp.achievements.map((ach, achIndex) => (
                     <div
@@ -210,7 +249,6 @@ export default function AboutPage() {
                   ))}
                 </div>
 
-                {/* Tech tags */}
                 <div className='flex flex-wrap gap-1.5 pt-4 border-t border-white/5'>
                   {exp.technologies.map((tech, i) => (
                     <span
@@ -227,7 +265,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Education Section from Resume */}
+      {/* Education Section */}
       <section>
         <SectionHeading
           eyebrow='Academic Background'
@@ -286,7 +324,9 @@ export default function AboutPage() {
                   <div className='w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-center justify-center text-teal-400 mb-5'>
                     <Icon size={24} />
                   </div>
-                  <h3 className='text-lg font-bold text-white mb-2'>{item.title}</h3>
+                  <h3 className='text-lg font-bold text-white mb-2'>
+                    {item.title}
+                  </h3>
                   <p className='text-xs sm:text-sm text-zinc-400 leading-relaxed'>
                     {item.desc}
                   </p>
@@ -347,7 +387,7 @@ export default function AboutPage() {
       <FadeIn delay={0.2} className='text-center pt-6'>
         <div className='glass-panel p-8 sm:p-12 rounded-3xl max-w-3xl mx-auto border border-white/10'>
           <h3 className='text-2xl sm:text-3xl font-bold text-white mb-3'>
-            Looking for a skilled React & Next.js Developer?
+            Looking for a skilled React &amp; Next.js Developer?
           </h3>
           <p className='text-zinc-400 text-sm sm:text-base max-w-lg mx-auto mb-6'>
             I am currently open to high-impact opportunities, technical consulting, and ambitious production projects.

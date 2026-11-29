@@ -1,0 +1,294 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Github,
+  Layers,
+  Sparkles,
+  User,
+} from 'lucide-react';
+import { PROJECTS, getProjectBySlug } from '@/lib/constants/projects';
+import { SITE_URL } from '@/lib/constants/navigation';
+import { FadeIn, CardSpotlight } from '@/components/animations';
+import ProjectCard from '@/components/shared/project-card';
+
+interface ProjectDetailPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return PROJECTS.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProjectDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project) {
+    return { title: 'Project Not Found' };
+  }
+
+  return {
+    title: `${project.title} — ${project.category}`,
+    description: project.description,
+    openGraph: {
+      title: `${project.title} | Abolfazl Omrani`,
+      description: project.tagline,
+      url: `${SITE_URL}/works/${project.slug}`,
+      type: 'article',
+    },
+  };
+}
+
+export default async function ProjectDetailPage({
+  params,
+}: ProjectDetailPageProps) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const currentIndex = PROJECTS.findIndex((p) => p.slug === project.slug);
+  const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+  const relatedProjects = PROJECTS.filter(
+    (p) => p.slug !== project.slug && p.domain === project.domain
+  ).slice(0, 2);
+
+  return (
+    <div className='py-6 sm:py-10 space-y-12 sm:space-y-16'>
+      {/* Back Link */}
+      <FadeIn delay={0.05} animateDirectly>
+        <Link
+          href='/works'
+          className='inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-teal-400 transition-colors'
+        >
+          <ArrowLeft size={14} />
+          <span>Back to All Works</span>
+        </Link>
+      </FadeIn>
+
+      {/* Header */}
+      <FadeIn delay={0.1} animateDirectly>
+        <div className='space-y-5 max-w-4xl'>
+          <div className='flex flex-wrap items-center gap-2.5'>
+            <span className='px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-teal-500/10 text-teal-400 border border-teal-500/25'>
+              {project.category}
+            </span>
+            {project.highlight && (
+              <span className='px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10'>
+                {project.highlight}
+              </span>
+            )}
+          </div>
+
+          <h1 className='text-3xl sm:text-5xl font-extrabold tracking-tight text-white'>
+            {project.title}
+          </h1>
+
+          <p className='text-base sm:text-xl text-teal-300/90 font-mono'>
+            {project.tagline}
+          </p>
+
+          {/* Action Buttons */}
+          <div className='flex flex-wrap items-center gap-3 pt-2'>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-500 text-black font-bold text-sm hover:bg-teal-400 transition-all hover:shadow-lg hover:shadow-teal-500/25 active:scale-95'
+              >
+                <span>Visit Live Site</span>
+                <ArrowUpRight size={16} />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='inline-flex items-center gap-2 px-6 py-3 rounded-full glass-panel text-zinc-200 font-semibold text-sm hover:text-white hover:border-white/20 transition-all active:scale-95'
+              >
+                <Github size={16} />
+                <span>Source Code</span>
+              </a>
+            )}
+            {!project.liveUrl && !project.githubUrl && (
+              <span className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-zinc-400 text-xs font-medium border border-white/10'>
+                Private Enterprise Deployment
+              </span>
+            )}
+          </div>
+        </div>
+      </FadeIn>
+
+      {/* Hero Preview Image */}
+      <FadeIn delay={0.15} animateDirectly>
+        <div className='glass-panel rounded-3xl p-3 sm:p-4 border border-white/10 overflow-hidden shadow-2xl'>
+          <div className='relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-zinc-950'>
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              priority
+              sizes='(max-width: 1280px) 100vw, 1200px'
+              className='object-cover'
+            />
+          </div>
+        </div>
+      </FadeIn>
+
+      {/* Overview & Meta Grid */}
+      <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
+        <div className='lg:col-span-8 space-y-8'>
+          <FadeIn delay={0.2}>
+            <CardSpotlight className='p-6 sm:p-8 border border-white/10 space-y-4'>
+              <h2 className='text-xl sm:text-2xl font-bold text-white'>
+                Project Overview
+              </h2>
+              <p className='text-sm sm:text-base text-zinc-300 leading-relaxed'>
+                {project.description}
+              </p>
+              {project.impact && (
+                <div className='mt-4 p-4 rounded-2xl bg-teal-500/10 border border-teal-500/25 flex items-start gap-3'>
+                  <Sparkles
+                    size={18}
+                    className='text-teal-400 shrink-0 mt-0.5'
+                  />
+                  <div>
+                    <div className='text-xs font-semibold uppercase tracking-wider text-teal-400 mb-0.5'>
+                      Measurable Impact
+                    </div>
+                    <p className='text-sm text-zinc-200'>{project.impact}</p>
+                  </div>
+                </div>
+              )}
+            </CardSpotlight>
+          </FadeIn>
+
+          <FadeIn delay={0.25}>
+            <CardSpotlight className='p-6 sm:p-8 border border-white/10 space-y-5'>
+              <h2 className='text-xl sm:text-2xl font-bold text-white'>
+                Key Architecture & Features
+              </h2>
+              <ul className='space-y-3'>
+                {project.features.map((feature, index) => (
+                  <li
+                    key={index}
+                    className='flex items-start gap-3 text-sm sm:text-base text-zinc-300 leading-relaxed'
+                  >
+                    <CheckCircle2
+                      size={18}
+                      className='text-teal-400 shrink-0 mt-0.5'
+                    />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardSpotlight>
+          </FadeIn>
+        </div>
+
+        {/* Sidebar Details */}
+        <div className='lg:col-span-4 space-y-6'>
+          <FadeIn delay={0.2}>
+            <div className='glass-panel rounded-2xl p-6 border border-white/10 space-y-5'>
+              <div className='flex items-center gap-3'>
+                <div className='w-9 h-9 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 shrink-0'>
+                  <User size={16} />
+                </div>
+                <div>
+                  <div className='text-xs text-zinc-500 uppercase tracking-wider'>
+                    Role
+                  </div>
+                  <div className='text-sm font-semibold text-white'>
+                    {project.role}
+                  </div>
+                </div>
+              </div>
+
+              <div className='flex items-center gap-3 pt-4 border-t border-white/5'>
+                <div className='w-9 h-9 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 shrink-0'>
+                  <Layers size={16} />
+                </div>
+                <div>
+                  <div className='text-xs text-zinc-500 uppercase tracking-wider'>
+                    Domain
+                  </div>
+                  <div className='text-sm font-semibold text-white'>
+                    {project.domain}
+                  </div>
+                </div>
+              </div>
+
+              <div className='pt-4 border-t border-white/5'>
+                <div className='text-xs text-zinc-500 uppercase tracking-wider mb-3'>
+                  Technology Stack
+                </div>
+                <div className='flex flex-wrap gap-1.5'>
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className='px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 text-zinc-200 border border-white/10'
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Next Project Card */}
+          <FadeIn delay={0.25}>
+            <Link
+              href={`/works/${nextProject.slug}`}
+              className='block glass-panel rounded-2xl p-5 border border-white/10 hover:border-teal-500/40 transition-all group'
+            >
+              <div className='text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-1'>
+                Next Project
+              </div>
+              <div className='flex items-center justify-between gap-2'>
+                <div>
+                  <div className='text-base font-bold text-white group-hover:text-teal-400 transition-colors'>
+                    {nextProject.title}
+                  </div>
+                  <div className='text-xs text-zinc-400'>
+                    {nextProject.category}
+                  </div>
+                </div>
+                <ArrowRight
+                  size={18}
+                  className='text-zinc-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-all'
+                />
+              </div>
+            </Link>
+          </FadeIn>
+        </div>
+      </div>
+
+      {/* Related Projects */}
+      {relatedProjects.length > 0 && (
+        <section className='pt-6 border-t border-white/10 space-y-6'>
+          <h2 className='text-xl sm:text-2xl font-bold text-white'>
+            More in {project.domain}
+          </h2>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+            {relatedProjects.map((related) => (
+              <ProjectCard key={related.slug} project={related} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

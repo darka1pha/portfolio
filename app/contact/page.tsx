@@ -1,24 +1,23 @@
-'use client';
-
-import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import ContactForm from '@/components/contact/form';
-import { SectionHeading, FadeIn, CardSpotlight } from '@/components/animations';
-import { PERSONAL_INFO, SOCIAL_LINKS } from '@/lib/constants/navigation';
-import { Mail, Phone, MapPin, Clock, Copy, Check, Sparkles, ArrowUpRight } from 'lucide-react';
+import CopyEmailButton from '@/components/contact/CopyEmailButton';
+import { SectionHeading, FadeIn } from '@/components/animations';
+import { PERSONAL_INFO, SITE_URL, SOCIAL_LINKS } from '@/lib/constants/navigation';
+import { Phone, MapPin, Clock } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Get in touch with Abolfazl Omrani for full-time React/Next.js roles, frontend architecture consulting, or custom web application projects.',
+  openGraph: {
+    title: 'Contact | Abolfazl Omrani',
+    description:
+      'Initiate a conversation with Abolfazl Omrani — available for high-impact projects and full-time roles.',
+    url: `${SITE_URL}/contact`,
+  },
+};
 
 export default function ContactPage() {
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PERSONAL_INFO.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      window.location.href = `mailto:${PERSONAL_INFO.email}`;
-    }
-  };
-
   return (
     <div className='py-6 sm:py-10'>
       <SectionHeading
@@ -54,23 +53,7 @@ export default function ContactPage() {
                   <span className='text-xs font-semibold uppercase tracking-wider text-zinc-400'>
                     Primary Email
                   </span>
-                  <button
-                    onClick={copyEmail}
-                    className='text-xs text-teal-400 hover:text-teal-300 font-semibold inline-flex items-center gap-1'
-                    aria-label='Copy email'
-                  >
-                    {copied ? (
-                      <>
-                        <Check size={12} className='text-emerald-400' />
-                        <span className='text-emerald-400'>Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={12} />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
+                  <CopyEmailButton email={PERSONAL_INFO.email} />
                 </div>
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
@@ -88,7 +71,9 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <div className='text-xs text-zinc-500'>Direct Line</div>
-                    <div className='font-mono font-medium'>{PERSONAL_INFO.phone}</div>
+                    <div className='font-mono font-medium'>
+                      {PERSONAL_INFO.phone}
+                    </div>
                   </div>
                 </div>
 

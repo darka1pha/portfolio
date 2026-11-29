@@ -44,7 +44,7 @@ export default function Footer() {
             </h2>
 
             <p className='text-zinc-400 text-base sm:text-lg mb-8 leading-relaxed'>
-              Whether you need a high-performance Next.js 15 application, an immersive 3D web experience, or design engineering expertise, I&apos;m ready to collaborate.
+              Whether you need a high-performance Next.js application, an immersive 3D web experience, or design engineering expertise, I&apos;m ready to collaborate.
             </p>
 
             <div className='flex flex-wrap items-center gap-4'>
@@ -94,7 +94,7 @@ export default function Footer() {
             </p>
             <div className='pt-2 flex items-center gap-2 text-xs text-zinc-500'>
               <span className='w-2 h-2 rounded-full bg-emerald-500 inline-block' />
-              <span>Based in Tehran • Available Worldwide (Remote)</span>
+              <span>Based in {PERSONAL_INFO.shortLocation} • Available Worldwide (Remote)</span>
             </div>
           </div>
 
@@ -149,7 +149,7 @@ export default function Footer() {
         <div className='pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500'>
           <p>© {new Date().getFullYear()} Abolfazl Omrani. All rights reserved.</p>
           <div className='flex items-center gap-4'>
-            <span>Designed & Engineered with Next.js 15 & Tailwind CSS</span>
+            <span>Designed &amp; Engineered with Next.js &amp; Tailwind CSS</span>
           </div>
         </div>
       </div>

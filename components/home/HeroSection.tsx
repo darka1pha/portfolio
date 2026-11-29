@@ -13,9 +13,8 @@ import {
   ShieldCheck,
   Github,
   Linkedin,
-  Briefcase,
+  FileText,
   MapPin,
-  CheckCircle2,
 } from 'lucide-react';
 import { FadeIn, TextReveal } from '@/components/animations';
 import { PERSONAL_INFO } from '@/lib/constants/navigation';
@@ -23,7 +22,7 @@ import PROFILE_IMAGE from '@/public/images/profile.webp';
 
 export default function HeroSection() {
   const techPills = [
-    { name: 'Next.js 15', icon: Code2 },
+    { name: 'Next.js', icon: Code2 },
     { name: 'React 19', icon: Sparkles },
     { name: 'TypeScript', icon: ShieldCheck },
     { name: 'React Three Fiber', icon: Box },
@@ -63,13 +62,13 @@ export default function HeroSection() {
           {/* Bio from Resume */}
           <FadeIn delay={0.15} animateDirectly>
             <p className='text-base sm:text-lg text-zinc-300 max-w-2xl mb-8 leading-relaxed font-normal'>
-              Front-end developer with <span className='text-white font-semibold'>4+ years of experience</span> building scalable web applications with React, Next.js, and TypeScript. Delivered high-impact products across logistics, freight management, fintech, and 3D web interfaces.
+              Front-end developer with <span className='text-white font-semibold'>{PERSONAL_INFO.experienceYears} years of experience</span> building scalable web applications with React, Next.js, and TypeScript. Delivered high-impact products across logistics, freight management, fintech, and 3D web interfaces.
             </p>
           </FadeIn>
 
           {/* Action CTAs */}
           <FadeIn delay={0.2} animateDirectly>
-            <div className='flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8'>
+            <div className='flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-8'>
               <Link
                 href='/works'
                 className='inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-teal-500 text-black font-bold text-sm tracking-wide hover:bg-teal-400 transition-all hover:shadow-lg hover:shadow-teal-500/25 active:scale-95 group'
@@ -83,10 +82,20 @@ export default function HeroSection() {
 
               <Link
                 href='/contact'
-                className='inline-flex items-center gap-2 px-7 py-3.5 rounded-full glass-panel text-zinc-200 font-semibold text-sm hover:text-white hover:border-white/20 transition-all active:scale-95'
+                className='inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass-panel text-zinc-200 font-semibold text-sm hover:text-white hover:border-white/20 transition-all active:scale-95'
               >
                 <span>GET IN TOUCH</span>
               </Link>
+
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='inline-flex items-center gap-2 px-5 py-3.5 rounded-full glass-panel-subtle text-zinc-300 font-semibold text-sm hover:text-teal-300 hover:border-teal-500/30 transition-all active:scale-95'
+              >
+                <FileText size={16} className='text-teal-400' />
+                <span>RESUME</span>
+              </a>
 
               {/* Social icons */}
               <div className='flex items-center gap-2 pl-1'>
@@ -171,13 +180,13 @@ export default function HeroSection() {
 
                   <div className='flex items-center gap-1.5 mt-2 pt-2 border-t border-white/5 text-[11px] text-zinc-400'>
                     <MapPin size={12} className='text-zinc-500' />
-                    <span>Bandar Abbas / Tehran, Iran</span>
+                    <span>{PERSONAL_INFO.location}</span>
                   </div>
                 </div>
 
                 {/* Floating Experience Chip */}
                 <div className='absolute top-6 right-6 px-3 py-1 rounded-full text-xs font-bold bg-black/85 backdrop-blur-md text-teal-300 border border-teal-500/40 shadow-lg'>
-                  4+ Years Exp.
+                  {PERSONAL_INFO.experienceYears} Years Exp.
                 </div>
               </div>
             </div>

@@ -1,3 +1,5 @@
+export const SITE_URL = 'https://abolfazl.omrani.ir';
+
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
@@ -37,10 +39,13 @@ export const PERSONAL_INFO = {
   name: 'Abolfazl Omrani',
   nickname: 'DarkAlpha',
   role: 'Creative Frontend Engineer',
-  focus: 'React & Next.js 15 Specialist',
+  focus: 'React & Next.js Specialist',
+  experienceYears: '5+',
   email: 'abolfazl.omrani1999@gmail.com',
   phone: '+98 937 823 9855',
   location: 'Tehran, Iran (UTC+3:30)',
+  shortLocation: 'Tehran, Iran',
+  resumeUrl: 'https://www.linkedin.com/in/abolfazl-omrani-3324b1202/',
   availability: 'Available for high-impact projects & full-time roles',
   status: 'Open to Work',
 };
