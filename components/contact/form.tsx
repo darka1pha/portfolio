@@ -1,5 +1,6 @@
 'use client';
 
+import React, { useState } from 'react';
 import {
   Form as FormProvider,
   FormField,
@@ -20,8 +21,18 @@ import { FadeIn } from '@/components/animations';
 import { contactFormSchema, type ContactFormData } from '@/lib/utils/validation';
 import { PERSONAL_INFO } from '@/lib/constants/navigation';
 
+const INQUIRY_SCOPES = [
+  'Full-Time Role',
+  'Frontend Architecture',
+  'Greenfield Web App',
+  '3D / WebGL Project',
+  'Technical Consulting',
+] as const;
+
 export default function ContactForm() {
   const toast = useToast();
+  const [selectedScope, setSelectedScope] = useState<string>('');
+
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -33,6 +44,23 @@ export default function ContactForm() {
     },
     mode: 'onTouched',
   });
+
+  const handleSelectScope = (scope: string) => {
+    const next = selectedScope === scope ? '' : scope;
+    setSelectedScope(next);
+    if (next) {
+      const currentSubject = form.getValues('subject').trim();
+      const stripped = INQUIRY_SCOPES.reduce(
+        (acc, item) => acc.replace(`[${item}] `, '').replace(item, '').trim(),
+        currentSubject
+      );
+      form.setValue(
+        'subject',
+        stripped ? `[${next}] ${stripped}` : `${next} Inquiry`,
+        { shouldValidate: true, shouldDirty: true }
+      );
+    }
+  };
 
   const formActions = async (formData: FormData) => {
     const isComplete = await form.trigger();
@@ -47,6 +75,7 @@ export default function ContactForm() {
               'Thank you for reaching out! I will reply within 24 hours.',
           });
           form.reset();
+          setSelectedScope('');
         } else {
           toast.toast({
             title: 'Could Not Send Message',
@@ -69,11 +98,37 @@ export default function ContactForm() {
   return (
     <FadeIn delay={0.15}>
       <div className='glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl'>
-        <div className='mb-8'>
+        <div className='mb-6'>
           <h3 className='text-2xl font-bold text-white mb-2'>Send a Message</h3>
           <p className='text-xs sm:text-sm text-zinc-400'>
-            Fill in the details below. All inquiries are received directly in my primary inbox.
+            Select an inquiry topic or fill in your details below. All messages land directly in my primary inbox.
           </p>
+        </div>
+
+        {/* 1-Click Inquiry Scope Chips */}
+        <div className='mb-6'>
+          <span className='block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2.5'>
+            Quick Topic (Optional)
+          </span>
+          <div className='flex flex-wrap gap-2'>
+            {INQUIRY_SCOPES.map((scope) => {
+              const isSelected = selectedScope === scope;
+              return (
+                <button
+                  key={scope}
+                  type='button'
+                  onClick={() => handleSelectScope(scope)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    isSelected
+                      ? 'bg-teal-500 text-black shadow-md shadow-teal-500/20'
+                      : 'glass-panel-subtle text-zinc-300 hover:text-white hover:border-teal-500/30'
+                  }`}
+                >
+                  {scope}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <FormProvider {...form}>

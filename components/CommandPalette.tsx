@@ -156,12 +156,11 @@ export default function CommandPalette() {
       {
         id: 'act-resume',
         group: 'Quick Actions',
-        label: 'View Resume / LinkedIn',
-        subtitle: 'Professional profile & credentials',
-        keywords: 'cv resume linkedin hire',
+        label: 'Open Printable Resume / CV',
+        subtitle: 'Save as PDF or print clean ATS resume',
+        keywords: 'cv resume pdf print hire',
         icon: FileText,
-        external: true,
-        onSelect: () => openExternal(PERSONAL_INFO.resumeUrl),
+        onSelect: () => navigate(PERSONAL_INFO.resumeUrl),
       },
       {
         id: 'act-github',

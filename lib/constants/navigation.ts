@@ -45,7 +45,7 @@ export const PERSONAL_INFO = {
   phone: '+98 937 823 9855',
   location: 'Tehran, Iran (UTC+3:30)',
   shortLocation: 'Tehran, Iran',
-  resumeUrl: 'https://www.linkedin.com/in/abolfazl-omrani-3324b1202/',
+  resumeUrl: '/resume',
   availability: 'Available for high-impact projects & full-time roles',
   status: 'Open to Work',
 };

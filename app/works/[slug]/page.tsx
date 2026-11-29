@@ -16,6 +16,7 @@ import { SITE_URL } from '@/lib/constants/navigation';
 import { FadeIn, CardSpotlight } from '@/components/animations';
 import ProjectCard from '@/components/shared/project-card';
 import ProjectImagePreview from '@/components/works/ProjectImagePreview';
+import CaseStudyKeyboardNav from '@/components/works/CaseStudyKeyboardNav';
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -67,6 +68,11 @@ export default async function ProjectDetailPage({
 
   return (
     <div className='py-6 sm:py-10 space-y-12 sm:space-y-16'>
+      <CaseStudyKeyboardNav
+        prevSlug={prevProject.slug}
+        nextSlug={nextProject.slug}
+      />
+
       {/* Back Link */}
       <FadeIn delay={0.05} animateDirectly>
         <Link
@@ -142,6 +148,27 @@ export default async function ProjectDetailPage({
         />
       </FadeIn>
 
+      {/* KPI Metrics Strip */}
+      {project.metrics.length > 0 && (
+        <FadeIn delay={0.18}>
+          <div className='grid grid-cols-2 lg:grid-cols-4 gap-4'>
+            {project.metrics.map((metric) => (
+              <CardSpotlight
+                key={metric.label}
+                className='p-5 border border-white/10 hover:border-teal-500/30'
+              >
+                <div className='text-2xl sm:text-3xl font-extrabold text-teal-400 font-mono tracking-tight'>
+                  {metric.value}
+                </div>
+                <div className='text-xs text-zinc-400 uppercase tracking-wider mt-1 font-medium'>
+                  {metric.label}
+                </div>
+              </CardSpotlight>
+            ))}
+          </div>
+        </FadeIn>
+      )}
+
       {/* Overview & Meta Grid */}
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
         <div className='lg:col-span-8 space-y-8'>
@@ -170,6 +197,43 @@ export default async function ProjectDetailPage({
             </CardSpotlight>
           </FadeIn>
 
+          {/* 4-Step Architecture & Workflow Pipeline */}
+          {project.workflow.length > 0 && (
+            <FadeIn delay={0.22}>
+              <CardSpotlight className='p-6 sm:p-8 border border-white/10 space-y-6'>
+                <div>
+                  <span className='text-xs font-mono uppercase tracking-widest text-teal-400'>
+                    System Flow
+                  </span>
+                  <h2 className='text-xl sm:text-2xl font-bold text-white mt-1'>
+                    Architecture &amp; User Workflow
+                  </h2>
+                </div>
+
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+                  {project.workflow.map((item, idx) => (
+                    <div
+                      key={item.step}
+                      className='p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-teal-500/30 transition-colors'
+                    >
+                      <div className='flex items-center gap-2.5 mb-2'>
+                        <span className='px-2 py-0.5 rounded-md bg-teal-500/15 border border-teal-500/30 text-[11px] font-mono font-bold text-teal-300'>
+                          0{idx + 1}
+                        </span>
+                        <h3 className='text-sm font-bold text-white'>
+                          {item.step}
+                        </h3>
+                      </div>
+                      <p className='text-xs text-zinc-400 leading-relaxed'>
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </CardSpotlight>
+            </FadeIn>
+          )}
+
           <FadeIn delay={0.25}>
             <CardSpotlight className='p-6 sm:p-8 border border-white/10 space-y-5'>
               <h2 className='text-xl sm:text-2xl font-bold text-white'>
@@ -194,7 +258,7 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Sidebar Details */}
-        <div className='lg:col-span-4 space-y-6'>
+        <div className='lg:col-span-4 space-y-6 lg:sticky lg:top-28'>
           <FadeIn delay={0.2}>
             <div className='glass-panel rounded-2xl p-6 border border-white/10 space-y-5'>
               <div className='flex items-center gap-3'>
@@ -262,7 +326,7 @@ export default async function ProjectDetailPage({
               />
               <div className='min-w-0'>
                 <div className='text-[11px] font-mono uppercase tracking-wider text-zinc-500'>
-                  Previous Project
+                  Previous Project · ←
                 </div>
                 <div className='text-base font-bold text-white group-hover:text-teal-400 transition-colors truncate'>
                   {prevProject.title}
@@ -281,7 +345,7 @@ export default async function ProjectDetailPage({
             <div className='flex items-center justify-between sm:justify-end gap-3 w-full min-w-0'>
               <div className='min-w-0'>
                 <div className='text-[11px] font-mono uppercase tracking-wider text-zinc-500'>
-                  Next Project
+                  → · Next Project
                 </div>
                 <div className='text-base font-bold text-white group-hover:text-teal-400 transition-colors truncate'>
                   {nextProject.title}

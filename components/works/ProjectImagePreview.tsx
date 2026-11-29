@@ -92,6 +92,7 @@ export default function ProjectImagePreview({
               alt={title}
               fill
               priority
+              placeholder='blur'
               sizes='(max-width: 1280px) 100vw, 1200px'
               className='object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]'
             />

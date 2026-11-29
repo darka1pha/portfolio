@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/contact/form';
 import CopyEmailButton from '@/components/contact/CopyEmailButton';
+import LiveLocalClock from '@/components/contact/LiveLocalClock';
 import { SectionHeading, FadeIn } from '@/components/animations';
 import { PERSONAL_INFO, SITE_URL, SOCIAL_LINKS } from '@/lib/constants/navigation';
 import { Phone, MapPin, Clock } from 'lucide-react';
@@ -82,8 +83,8 @@ export default function ContactPage() {
                     <MapPin size={16} />
                   </div>
                   <div>
-                    <div className='text-xs text-zinc-500'>Location</div>
-                    <div>{PERSONAL_INFO.location}</div>
+                    <div className='text-xs text-zinc-500'>Location &amp; Local Time</div>
+                    <LiveLocalClock />
                   </div>
                 </div>
 

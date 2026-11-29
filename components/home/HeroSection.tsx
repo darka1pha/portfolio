@@ -87,15 +87,13 @@ export default function HeroSection() {
                 <span>GET IN TOUCH</span>
               </Link>
 
-              <a
+              <Link
                 href={PERSONAL_INFO.resumeUrl}
-                target='_blank'
-                rel='noopener noreferrer'
                 className='inline-flex items-center gap-2 px-5 py-3.5 rounded-full glass-panel-subtle text-zinc-300 font-semibold text-sm hover:text-teal-300 hover:border-teal-500/30 transition-all active:scale-95'
               >
                 <FileText size={16} className='text-teal-400' />
                 <span>RESUME</span>
-              </a>
+              </Link>
 
               {/* Social icons */}
               <div className='flex items-center gap-2 pl-1'>
@@ -155,6 +153,7 @@ export default function HeroSection() {
                     src={PROFILE_IMAGE}
                     alt='Abolfazl Omrani - Front-end Developer'
                     fill
+                    placeholder='blur'
                     sizes='(max-width: 768px) 320px, 380px'
                     className='object-cover object-top transition-transform duration-700 group-hover:scale-105'
                     priority

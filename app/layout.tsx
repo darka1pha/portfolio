@@ -4,6 +4,7 @@ import { JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CommandPalette from '@/components/CommandPalette';
+import BackToTop from '@/components/BackToTop';
 import { ScrollProgress } from '@/components/animations';
 import { PERSONAL_INFO, SITE_URL, SOCIAL_LINKS } from '@/lib/constants/navigation';
 
@@ -145,6 +146,7 @@ export default function RootLayout({
 
         {/* Footer */}
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

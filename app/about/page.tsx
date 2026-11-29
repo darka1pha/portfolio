@@ -92,6 +92,7 @@ export default function AboutPage() {
                     src={PROFILE_IMAGE}
                     alt='Abolfazl Omrani - React & Next.js Developer'
                     fill
+                    placeholder='blur'
                     sizes='(max-width: 768px) 320px, 380px'
                     className='object-cover object-top transition-transform duration-700 group-hover:scale-105'
                     priority
@@ -181,16 +182,13 @@ export default function AboutPage() {
                   <span>Let&apos;s Work Together</span>
                   <ArrowRight size={16} />
                 </Link>
-                <a
+                <Link
                   href={PERSONAL_INFO.resumeUrl}
-                  target='_blank'
-                  rel='noopener noreferrer'
                   className='inline-flex items-center gap-2 px-6 py-3 rounded-full glass-panel text-zinc-200 font-semibold text-sm hover:text-white hover:border-teal-500/40 transition-all active:scale-95'
                 >
                   <FileText size={16} className='text-teal-400' />
-                  <span>View Resume / LinkedIn</span>
-                  <ArrowUpRight size={14} />
-                </a>
+                  <span>Printable Resume / CV</span>
+                </Link>
               </div>
             </FadeIn>
           </div>

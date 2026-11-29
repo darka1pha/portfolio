@@ -123,3 +123,63 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Print Stylesheet for /resume PDF Export */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body > header,
+  body > footer,
+  .print-hidden,
+  .bg-radial-ambient,
+  .bg-grid-pattern {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    min-height: auto !important;
+  }
+
+  #main-content {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .resume-sheet {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #111827 !important;
+  }
+
+  .resume-sheet h1,
+  .resume-sheet h2,
+  .resume-sheet h3,
+  .resume-sheet span,
+  .resume-sheet p,
+  .resume-sheet li,
+  .resume-sheet a {
+    color: #111827 !important;
+  }
+
+  .resume-sheet h2 {
+    color: #0f766e !important;
+    border-color: #d1d5db !important;
+  }
+
+  .resume-sheet header {
+    border-color: #d1d5db !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
