@@ -1,12 +1,9 @@
 import { ImageResponse } from 'next/og';
-import { PROJECTS, getProjectBySlug } from '@/lib/constants/projects';
+import { getProjectBySlug } from '@/lib/constants/projects';
 
+export const runtime = 'edge';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-
-export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
-}
 
 export default async function ProjectOpenGraphImage({
   params,

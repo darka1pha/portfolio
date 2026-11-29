@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { PERSONAL_INFO } from '@/lib/constants/navigation';
 
+export const runtime = 'edge';
 export const alt = 'Abolfazl Omrani — Frontend Architect & Creative Developer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
