@@ -2,11 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Copy, Check, Heart, Mail, Sparkles } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ArrowUpRight, Copy, Check, Sparkles } from 'lucide-react';
 import { NAV_LINKS, SOCIAL_LINKS, PERSONAL_INFO } from '@/lib/constants/navigation';
 
 export default function Footer() {
+  const pathname = usePathname();
   const [copied, setCopied] = useState(false);
+  const hideCtaBanner = pathname === '/contact';
 
   const copyEmail = async () => {
     try {
@@ -29,6 +32,7 @@ export default function Footer() {
 
       <div className='container mx-auto px-4 sm:px-6 max-w-7xl py-16 lg:py-20 relative z-10'>
         {/* Top Call to Action Banner */}
+        {!hideCtaBanner && (
         <div className='glass-panel rounded-3xl p-8 sm:p-12 lg:p-16 mb-16 border border-white/10 relative overflow-hidden'>
           <div className='absolute -right-12 -top-12 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl pointer-events-none' />
 
@@ -76,6 +80,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        )}
 
         {/* Footer Navigation & Details */}
         <div className='grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10'>

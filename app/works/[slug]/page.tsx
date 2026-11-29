@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -16,6 +15,7 @@ import { PROJECTS, getProjectBySlug } from '@/lib/constants/projects';
 import { SITE_URL } from '@/lib/constants/navigation';
 import { FadeIn, CardSpotlight } from '@/components/animations';
 import ProjectCard from '@/components/shared/project-card';
+import ProjectImagePreview from '@/components/works/ProjectImagePreview';
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -58,6 +58,8 @@ export default async function ProjectDetailPage({
   }
 
   const currentIndex = PROJECTS.findIndex((p) => p.slug === project.slug);
+  const prevProject =
+    PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
   const relatedProjects = PROJECTS.filter(
     (p) => p.slug !== project.slug && p.domain === project.domain
@@ -68,11 +70,11 @@ export default async function ProjectDetailPage({
       {/* Back Link */}
       <FadeIn delay={0.05} animateDirectly>
         <Link
-          href='/works'
+          href={`/works?domain=${encodeURIComponent(project.domain)}`}
           className='inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-teal-400 transition-colors'
         >
           <ArrowLeft size={14} />
-          <span>Back to All Works</span>
+          <span>Back to Works ({project.domain})</span>
         </Link>
       </FadeIn>
 
@@ -84,7 +86,7 @@ export default async function ProjectDetailPage({
               {project.category}
             </span>
             {project.highlight && (
-              <span className='px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10'>
+              <span className='px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/5 text-zinc-300 border border-white/10'>
                 {project.highlight}
               </span>
             )}
@@ -123,7 +125,7 @@ export default async function ProjectDetailPage({
               </a>
             )}
             {!project.liveUrl && !project.githubUrl && (
-              <span className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-zinc-400 text-xs font-medium border border-white/10'>
+              <span className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-zinc-400 text-xs font-mono font-medium border border-white/10'>
                 Private Enterprise Deployment
               </span>
             )}
@@ -131,20 +133,13 @@ export default async function ProjectDetailPage({
         </div>
       </FadeIn>
 
-      {/* Hero Preview Image */}
+      {/* Browser-Framed Interactive Hero Preview */}
       <FadeIn delay={0.15} animateDirectly>
-        <div className='glass-panel rounded-3xl p-3 sm:p-4 border border-white/10 overflow-hidden shadow-2xl'>
-          <div className='relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-zinc-950'>
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              priority
-              sizes='(max-width: 1280px) 100vw, 1200px'
-              className='object-cover'
-            />
-          </div>
-        </div>
+        <ProjectImagePreview
+          image={project.image}
+          title={project.title}
+          liveUrl={project.liveUrl}
+        />
       </FadeIn>
 
       {/* Overview & Meta Grid */}
@@ -165,7 +160,7 @@ export default async function ProjectDetailPage({
                     className='text-teal-400 shrink-0 mt-0.5'
                   />
                   <div>
-                    <div className='text-xs font-semibold uppercase tracking-wider text-teal-400 mb-0.5'>
+                    <div className='text-xs font-mono font-semibold uppercase tracking-wider text-teal-400 mb-0.5'>
                       Measurable Impact
                     </div>
                     <p className='text-sm text-zinc-200'>{project.impact}</p>
@@ -178,7 +173,7 @@ export default async function ProjectDetailPage({
           <FadeIn delay={0.25}>
             <CardSpotlight className='p-6 sm:p-8 border border-white/10 space-y-5'>
               <h2 className='text-xl sm:text-2xl font-bold text-white'>
-                Key Architecture & Features
+                Key Architecture &amp; Features
               </h2>
               <ul className='space-y-3'>
                 {project.features.map((feature, index) => (
@@ -238,7 +233,7 @@ export default async function ProjectDetailPage({
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className='px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 text-zinc-200 border border-white/10'
+                      className='px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-white/5 text-zinc-200 border border-white/10'
                     >
                       {tag}
                     </span>
@@ -247,38 +242,66 @@ export default async function ProjectDetailPage({
               </div>
             </div>
           </FadeIn>
-
-          {/* Next Project Card */}
-          <FadeIn delay={0.25}>
-            <Link
-              href={`/works/${nextProject.slug}`}
-              className='block glass-panel rounded-2xl p-5 border border-white/10 hover:border-teal-500/40 transition-all group'
-            >
-              <div className='text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-1'>
-                Next Project
-              </div>
-              <div className='flex items-center justify-between gap-2'>
-                <div>
-                  <div className='text-base font-bold text-white group-hover:text-teal-400 transition-colors'>
-                    {nextProject.title}
-                  </div>
-                  <div className='text-xs text-zinc-400'>
-                    {nextProject.category}
-                  </div>
-                </div>
-                <ArrowRight
-                  size={18}
-                  className='text-zinc-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-all'
-                />
-              </div>
-            </Link>
-          </FadeIn>
         </div>
       </div>
 
+      {/* Previous / Next Case Study Navigation */}
+      <FadeIn delay={0.25}>
+        <nav
+          aria-label='Case study pagination'
+          className='grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/10'
+        >
+          <Link
+            href={`/works/${prevProject.slug}`}
+            className='glass-panel rounded-2xl p-5 border border-white/10 hover:border-teal-500/40 transition-all group flex items-center justify-between gap-4'
+          >
+            <div className='flex items-center gap-3 min-w-0'>
+              <ArrowLeft
+                size={18}
+                className='text-zinc-500 group-hover:text-teal-400 group-hover:-translate-x-1 transition-all shrink-0'
+              />
+              <div className='min-w-0'>
+                <div className='text-[11px] font-mono uppercase tracking-wider text-zinc-500'>
+                  Previous Project
+                </div>
+                <div className='text-base font-bold text-white group-hover:text-teal-400 transition-colors truncate'>
+                  {prevProject.title}
+                </div>
+                <div className='text-xs text-zinc-400 truncate'>
+                  {prevProject.category}
+                </div>
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            href={`/works/${nextProject.slug}`}
+            className='glass-panel rounded-2xl p-5 border border-white/10 hover:border-teal-500/40 transition-all group flex items-center justify-between gap-4 sm:text-right'
+          >
+            <div className='flex items-center justify-between sm:justify-end gap-3 w-full min-w-0'>
+              <div className='min-w-0'>
+                <div className='text-[11px] font-mono uppercase tracking-wider text-zinc-500'>
+                  Next Project
+                </div>
+                <div className='text-base font-bold text-white group-hover:text-teal-400 transition-colors truncate'>
+                  {nextProject.title}
+                </div>
+                <div className='text-xs text-zinc-400 truncate'>
+                  {nextProject.category}
+                </div>
+              </div>
+              <ArrowRight
+                size={18}
+                className='text-zinc-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-all shrink-0'
+              />
+            </div>
+          </Link>
+        </nav>
+      </FadeIn>
+
       {/* Related Projects */}
       {relatedProjects.length > 0 && (
-        <section className='pt-6 border-t border-white/10 space-y-6'>
+        <section className='pt-4 space-y-6'>
           <h2 className='text-xl sm:text-2xl font-bold text-white'>
             More in {project.domain}
           </h2>

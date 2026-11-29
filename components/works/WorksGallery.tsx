@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Filter, Search, X } from 'lucide-react';
 import { PROJECTS, type ProjectDomain } from '@/lib/constants/projects';
@@ -17,9 +18,48 @@ const FILTER_DOMAINS: Array<'All' | ProjectDomain> = [
   'Platform',
 ];
 
+function isValidDomain(value: string | null): value is ProjectDomain {
+  return Boolean(
+    value && (FILTER_DOMAINS as string[]).includes(value) && value !== 'All'
+  );
+}
+
 export default function WorksGallery() {
-  const [activeFilter, setActiveFilter] = useState<'All' | ProjectDomain>('All');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const urlDomain = searchParams.get('domain');
+  const [activeFilter, setActiveFilter] = useState<'All' | ProjectDomain>(() =>
+    isValidDomain(urlDomain) ? urlDomain : 'All'
+  );
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    const nextDomain = isValidDomain(urlDomain) ? urlDomain : 'All';
+    setActiveFilter(nextDomain);
+  }, [urlDomain]);
+
+  const handleSelectDomain = (domain: 'All' | ProjectDomain) => {
+    setActiveFilter(domain);
+    const params = new URLSearchParams(searchParams.toString());
+    if (domain === 'All') {
+      params.delete('domain');
+    } else {
+      params.set('domain', domain);
+    }
+    const qs = params.toString();
+    router.replace(qs ? `/works?${qs}` : '/works', { scroll: false });
+  };
+
+  const domainCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: PROJECTS.length };
+    for (const domain of FILTER_DOMAINS) {
+      if (domain !== 'All') {
+        counts[domain] = PROJECTS.filter((p) => p.domain === domain).length;
+      }
+    }
+    return counts;
+  }, []);
 
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -46,8 +86,12 @@ export default function WorksGallery() {
       {/* Filter & Search Bar */}
       <FadeIn delay={0.1}>
         <div className='flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10 pb-4 border-b border-white/5'>
-          <div className='flex flex-wrap items-center gap-2'>
-            <div className='flex items-center gap-2 mr-1 text-xs font-semibold text-zinc-500 uppercase tracking-wider'>
+          <div
+            role='tablist'
+            aria-label='Filter projects by domain'
+            className='flex flex-wrap items-center gap-2'
+          >
+            <div className='flex items-center gap-1.5 mr-1 text-xs font-semibold text-zinc-500 uppercase tracking-wider'>
               <Filter size={14} />
               <span>Filter:</span>
             </div>
@@ -58,14 +102,36 @@ export default function WorksGallery() {
                 <button
                   key={domain}
                   type='button'
-                  onClick={() => setActiveFilter(domain)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
+                  role='tab'
+                  aria-selected={isSelected}
+                  onClick={() => handleSelectDomain(domain)}
+                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
                     isSelected
-                      ? 'bg-teal-500 text-black shadow-md shadow-teal-500/20'
+                      ? 'text-black'
                       : 'glass-panel text-zinc-400 hover:text-white hover:border-white/20'
                   }`}
                 >
-                  {domain}
+                  {isSelected && (
+                    <motion.span
+                      layoutId='works-filter-indicator'
+                      className='absolute inset-0 rounded-full bg-teal-500 shadow-md shadow-teal-500/20 -z-10'
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 30,
+                      }}
+                    />
+                  )}
+                  <span>{domain}</span>
+                  <span
+                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full ${
+                      isSelected
+                        ? 'bg-black/15 text-black/80'
+                        : 'bg-white/5 text-zinc-500'
+                    }`}
+                  >
+                    {domainCounts[domain]}
+                  </span>
                 </button>
               );
             })}
@@ -128,7 +194,7 @@ export default function WorksGallery() {
       ) : (
         <div className='glass-panel rounded-2xl p-10 text-center border border-white/10'>
           <p className='text-zinc-300 font-semibold mb-2'>
-            No projects match &ldquo;{query}&rdquo;
+            No projects match &ldquo;{query || activeFilter}&rdquo;
           </p>
           <p className='text-xs text-zinc-500 mb-4'>
             Try clearing your search or switching back to All categories.
@@ -137,7 +203,7 @@ export default function WorksGallery() {
             type='button'
             onClick={() => {
               setQuery('');
-              setActiveFilter('All');
+              handleSelectDomain('All');
             }}
             className='px-4 py-2 rounded-full bg-teal-500 text-black text-xs font-semibold hover:bg-teal-400 transition-colors'
           >

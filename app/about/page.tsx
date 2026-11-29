@@ -382,25 +382,6 @@ export default function AboutPage() {
           })}
         </div>
       </section>
-
-      {/* Final Action CTA */}
-      <FadeIn delay={0.2} className='text-center pt-6'>
-        <div className='glass-panel p-8 sm:p-12 rounded-3xl max-w-3xl mx-auto border border-white/10'>
-          <h3 className='text-2xl sm:text-3xl font-bold text-white mb-3'>
-            Looking for a skilled React &amp; Next.js Developer?
-          </h3>
-          <p className='text-zinc-400 text-sm sm:text-base max-w-lg mx-auto mb-6'>
-            I am currently open to high-impact opportunities, technical consulting, and ambitious production projects.
-          </p>
-          <Link
-            href='/contact'
-            className='inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-teal-500 text-black font-bold text-sm hover:bg-teal-400 transition-all active:scale-95'
-          >
-            <span>Let&apos;s Start a Conversation</span>
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-      </FadeIn>
     </div>
   );
 }

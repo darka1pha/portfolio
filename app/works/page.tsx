@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { SectionHeading } from '@/components/animations';
 import WorksGallery from '@/components/works/WorksGallery';
@@ -24,7 +25,9 @@ export default function WorksPage() {
         highlightText='Architectures'
         description='A comprehensive gallery of production web applications, fintech & logistics platforms, interactive 3D simulations, and developer tools.'
       />
-      <WorksGallery />
+      <Suspense fallback={<div className='min-h-[420px]' />}>
+        <WorksGallery />
+      </Suspense>
     </div>
   );
 }

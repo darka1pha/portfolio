@@ -1,8 +1,9 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk } from 'next/font/google';
+import { JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import CommandPalette from '@/components/CommandPalette';
 import { ScrollProgress } from '@/components/animations';
 import { PERSONAL_INFO, SITE_URL, SOCIAL_LINKS } from '@/lib/constants/navigation';
 
@@ -10,6 +11,12 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-space-grotesk',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
 });
 
 export const viewport: Viewport = {
@@ -97,8 +104,15 @@ export default function RootLayout({
   return (
     <html lang='en' className='dark'>
       <body
-        className={`${spaceGrotesk.className} bg-[#090a0f] text-foreground min-h-screen flex flex-col relative selection:bg-teal-500/20 selection:text-teal-200 antialiased`}
+        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans bg-[#090a0f] text-foreground min-h-screen flex flex-col relative selection:bg-teal-500/20 selection:text-teal-200 antialiased`}
       >
+        <a
+          href='#main-content'
+          className='sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-teal-500 focus:text-black focus:font-bold focus:text-xs'
+        >
+          Skip to main content
+        </a>
+
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -117,11 +131,15 @@ export default function RootLayout({
           aria-hidden='true'
         />
 
-        {/* Header Navigation */}
+        {/* Header Navigation & Command Palette */}
         <Navbar />
+        <CommandPalette />
 
         {/* Main Content Area */}
-        <main className='flex-1 relative z-10 pt-24 sm:pt-28 pb-12 sm:pb-16 container mx-auto px-4 sm:px-6 max-w-7xl'>
+        <main
+          id='main-content'
+          className='flex-1 relative z-10 pt-24 sm:pt-28 pb-12 sm:pb-16 container mx-auto px-4 sm:px-6 max-w-7xl'
+        >
           {children}
         </main>
 

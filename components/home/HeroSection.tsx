@@ -141,7 +141,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right Column: Prominent Portrait Presentation */}
-        <div className='lg:col-span-5 flex justify-center order-first lg:order-last'>
+        <div className='lg:col-span-5 flex justify-center'>
           <FadeIn delay={0.1} direction='left' animateDirectly>
             <div className='relative w-full max-w-[320px] sm:max-w-[380px] group'>
               {/* Outer Glowing Halo */}

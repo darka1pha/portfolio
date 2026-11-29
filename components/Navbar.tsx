@@ -5,8 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Search } from 'lucide-react';
 import { NAV_LINKS, SOCIAL_LINKS, PERSONAL_INFO } from '@/lib/constants/navigation';
+import { OPEN_COMMAND_PALETTE_EVENT } from '@/components/CommandPalette';
 import PROFILE_IMAGE from '@/public/images/profile.webp';
 
 export default function Navbar() {
@@ -27,17 +28,32 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll and close on Escape when mobile menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!isMobileMenuOpen) {
       document.body.style.overflow = 'unset';
+      return;
     }
+
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
     return () => {
       document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [isMobileMenuOpen]);
+
+  const triggerCommandPalette = () => {
+    setIsMobileMenuOpen(false);
+    window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT));
+  };
+
+  const isLinkActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
     <>
@@ -69,7 +85,7 @@ export default function Navbar() {
                 ABOLFAZL <span className='text-teal-400 font-extrabold'>OMRANI</span>
               </span>
               <span className='text-[10px] text-zinc-400 uppercase tracking-widest leading-tight mt-0.5'>
-                React & Next.js Developer
+                React &amp; Next.js Developer
               </span>
             </div>
           </Link>
@@ -80,11 +96,12 @@ export default function Navbar() {
             className='hidden md:flex items-center gap-1 glass-panel px-3 py-1.5 rounded-full border border-white/10'
           >
             {NAV_LINKS.map(({ href, label }) => {
-              const isActive = pathname === href;
+              const isActive = isLinkActive(href);
               return (
                 <Link
                   key={href}
                   href={href}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`relative px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors duration-200 rounded-full ${
                     isActive
                       ? 'text-white'
@@ -108,14 +125,27 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Action / Status Pill */}
-          <div className='hidden lg:flex items-center gap-4'>
-            <div className='flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/80 border border-white/5 text-xs text-zinc-300'>
+          {/* Right Action / Command Palette & CTA */}
+          <div className='hidden md:flex items-center gap-2.5'>
+            <button
+              type='button'
+              onClick={triggerCommandPalette}
+              aria-label='Open command palette'
+              className='inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel-subtle border border-white/10 text-xs text-zinc-400 hover:text-white hover:border-teal-500/30 transition-all'
+            >
+              <Search size={13} className='text-teal-400' />
+              <span className='hidden xl:inline'>Search</span>
+              <kbd className='px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300'>
+                ⌘K
+              </kbd>
+            </button>
+
+            <div className='hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/80 border border-white/5 text-xs text-zinc-300'>
               <span className='relative flex h-2 w-2'>
                 <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75' />
                 <span className='relative inline-flex rounded-full h-2 w-2 bg-emerald-500' />
               </span>
-              <span>Available for Work</span>
+              <span>Available</span>
             </div>
 
             <Link
@@ -127,15 +157,27 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Menu Trigger */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className='md:hidden p-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors'
-            aria-label='Toggle navigation menu'
-            aria-expanded={isMobileMenuOpen}
-          >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          {/* Mobile Controls */}
+          <div className='flex md:hidden items-center gap-2'>
+            <button
+              type='button'
+              onClick={triggerCommandPalette}
+              aria-label='Open quick search'
+              className='p-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors'
+            >
+              <Search size={20} />
+            </button>
+
+            <button
+              type='button'
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className='p-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors'
+              aria-label='Toggle navigation menu'
+              aria-expanded={isMobileMenuOpen}
+            >
+              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -162,14 +204,16 @@ export default function Navbar() {
                   />
                 </div>
                 <div>
-                  <div className='text-sm font-bold text-white'>Abolfazl Omrani</div>
+                  <div className='text-sm font-bold text-white'>
+                    Abolfazl Omrani
+                  </div>
                   <div className='flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium'>
                     <span className='w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse' />
                     <span>Available for work</span>
                   </div>
                 </div>
               </div>
-              <span className='text-xs text-zinc-400 font-mono'>Iran (UTC+3:30)</span>
+              <span className='text-xs text-zinc-400 font-mono'>UTC+3:30</span>
             </div>
 
             {/* Nav links */}
@@ -177,13 +221,17 @@ export default function Navbar() {
               initial='closed'
               animate='open'
               variants={{
-                open: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-                closed: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
+                open: {
+                  transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+                },
+                closed: {
+                  transition: { staggerChildren: 0.05, staggerDirection: -1 },
+                },
               }}
               className='flex flex-col gap-3 my-auto'
             >
               {NAV_LINKS.map(({ href, label }) => {
-                const isActive = pathname === href;
+                const isActive = isLinkActive(href);
                 return (
                   <motion.div
                     key={href}
@@ -227,7 +275,7 @@ export default function Navbar() {
                   </a>
                 ))}
               </div>
-              <p className='text-xs text-zinc-500'>
+              <p className='text-xs text-zinc-500 font-mono'>
                 {PERSONAL_INFO.email}
               </p>
             </div>
