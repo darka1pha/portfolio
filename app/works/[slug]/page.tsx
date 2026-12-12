@@ -143,6 +143,7 @@ export default async function ProjectDetailPage({
       <FadeIn delay={0.15} animateDirectly>
         <ProjectImagePreview
           image={project.image}
+          blurDataURL={project.blurDataURL}
           title={project.title}
           liveUrl={project.liveUrl}
         />

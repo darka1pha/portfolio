@@ -55,7 +55,8 @@ export default function ProjectCard({
             src={project.image}
             alt={project.title}
             fill
-            placeholder='blur'
+            placeholder={project.blurDataURL ? 'blur' : 'empty'}
+            blurDataURL={project.blurDataURL}
             sizes={
               isFeatured
                 ? '(max-width: 768px) 100vw, 600px'

@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Lock, Maximize2, X } from 'lucide-react';
 
 interface ProjectImagePreviewProps {
-  image: StaticImageData;
+  image: string;
+  blurDataURL?: string;
   title: string;
   liveUrl?: string;
 }
@@ -22,6 +23,7 @@ function formatHost(liveUrl?: string): string {
 
 export default function ProjectImagePreview({
   image,
+  blurDataURL,
   title,
   liveUrl,
 }: ProjectImagePreviewProps) {
@@ -92,7 +94,8 @@ export default function ProjectImagePreview({
               alt={title}
               fill
               priority
-              placeholder='blur'
+              placeholder={blurDataURL ? 'blur' : 'empty'}
+              blurDataURL={blurDataURL}
               sizes='(max-width: 1280px) 100vw, 1200px'
               className='object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]'
             />
